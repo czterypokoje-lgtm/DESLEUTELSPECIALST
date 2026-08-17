@@ -1,69 +1,144 @@
-import Image from "next/image";
+import React from 'react';
+import Image from 'next/image';
+import Hero from '@/components/Hero';
+import ServicesGrid from '@/components/ServicesGrid';
+import TrustProfile from '@/components/TrustProfile';
+import GallerySection from '@/components/GallerySection';
+import ServiceMapSection from '@/components/ServiceMapSection';
+import ReviewsSection from '@/components/ReviewsSection';
+import FaqSection from '@/components/FaqSection';
+import { CITIES } from '@/config/cities';
 
 export default function Home() {
+  const topCities = CITIES.filter(c => c.priority === 'P1').map(c => ({
+    "@type": "City",
+    "name": c.city
+  }));
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "Locksmith", "Organization"],
+    "name": "De Sleutelspecialist 24",
+    "alternateName": "Sleutelspecialist24",
+    "image": [
+      "https://desleutelspecialst24.nl/images/locksmith-profile.jpg",
+      "https://desleutelspecialst24.nl/images/team/berkan-acarol-autosleutelspecialist-utrecht.webp"
+    ],
+    "@id": "https://desleutelspecialst24.nl",
+    "url": "https://desleutelspecialst24.nl",
+    "telephone": "+31850041533",
+    "email": "info@desleutelspecialist24.nl",
+    "priceRange": "€€",
+    "description": "Erkende 24/7 slotenmaker in Nederland. Binnen 25 minuten ter plaatse, 100% schadevrij deuren openen en inbraakschade herstel. Vaste prijzen vooraf.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Hoofdstraat 1",
+      "addressLocality": "Amsterdam",
+      "postalCode": "1011 AA",
+      "addressCountry": "NL"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 52.3676,
+      "longitude": 4.9041
+    },
+    "areaServed": topCities,
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "247"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "sameAs": [
+      "https://www.facebook.com/desleutelspecialist24",
+      "https://www.instagram.com/desleutelspecialist24"
+    ]
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Hero />
+      
+      {/* Intro Section */}
+      <section className="bg-white py-16" id="over-ons">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="flex flex-col md:flex-row gap-12 items-center">
+            
+            <div className="w-full md:w-1/2">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
+                <Image 
+                  src="/images/locksmith-profile.jpg" 
+                  alt="Lokale Slotenmaker met Bedrijfswagen" 
+                  fill 
+                  style={{ objectFit: 'cover' }} 
+                  priority
+                />
+                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-lg border border-white flex gap-4 items-center">
+                  <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold text-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-brand-navy m-0 leading-tight">Erkende Vakman</h4>
+                    <p className="text-sm text-gray-600 m-0">Altijd 100% schadevrij openen</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="w-full md:w-1/2 prose prose-lg prose-blue">
+              <h2 className="text-3xl font-extrabold text-brand-navy leading-tight">Uw Betrouwbare Slotenmaker in de Regio</h2>
+              <p className="text-gray-600">
+                Welkom bij <strong>De Sleutelspecialist 24</strong>. Heeft u zichzelf buitengesloten? Is de sleutel afgebroken in het slot of heeft u onverhoopt inbraakschade opgelopen? Onze gecertificeerde slotenmakers staan 24 uur per dag, 7 dagen per week voor u klaar met compleet ingerichte servicewagens.
+              </p>
+              
+              <ul className="list-none pl-0 space-y-4 my-8">
+                <li className="flex items-start gap-3">
+                  <span className="mt-1 bg-green-100 text-green-600 p-1 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span><strong>SKG & PKVW Gecertificeerd:</strong> Wij werken uitsluitend met de hoogste kwaliteit veiligheidssloten.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="mt-1 bg-green-100 text-green-600 p-1 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span><strong>Transparante Vaste Prijzen:</strong> U weet bij ons altijd vooraf telefonisch wat de exacte kosten zijn. Geen verrassingen achteraf.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="mt-1 bg-green-100 text-green-600 p-1 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span><strong>Direct Lokaal Contact:</strong> Bij ons krijgt u geen landelijk callcenter aan de lijn, maar spreekt u direct de monteur uit uw eigen regio.</span>
+                </li>
+              </ul>
+              
+              <a href="tel:0850000000" className="inline-flex items-center gap-2 bg-[#ff6b00] hover:bg-[#e66000] text-white px-6 py-3 rounded-xl font-bold transition-colors">
+                Bel Nu: +31 850 041 533
+              </a>
+            </div>
+
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <TrustProfile />
+      <ServicesGrid />
+      <GallerySection />
+      <ServiceMapSection />
+      <ReviewsSection />
+      <FaqSection />
+
+    </main>
   );
 }
